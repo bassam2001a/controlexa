@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>لوحة التحكم | Controlexa</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#000;--card:#111113;--card2:#17171a;--line:rgba(255,255,255,.1);--tx:#f5f5f7;--mu:#a1a1a6;--blue:#0a84ff;--blue-l:#2997ff;--red:#ff453a}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{font-family:'IBM Plex Sans Arabic',-apple-system,system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.6;-webkit-font-smoothing:antialiased;min-height:100vh}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,textarea{font-family:inherit;font-size:15px;color:var(--tx);background:#0c0c0e;border:1px solid var(--line);border-radius:11px;padding:11px 13px;width:100%;outline:none;transition:border-color .15s}
+input:focus,textarea:focus{border-color:#3a3a3f}
+textarea{resize:vertical;min-height:84px;line-height:1.6}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;padding:0 20px;height:56px;background:rgba(0,0,0,.9);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:12.5px;letter-spacing:.16em}
+.brand img{width:24px;height:24px;border-radius:50%}
+.tag{font-size:12px;color:var(--mu);border:1px solid var(--line);padding:3px 10px;border-radius:99px}
+.spacer{margin-inline-start:auto}
+.btn{display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border-radius:11px;font-size:14px;font-weight:600;transition:.15s;white-space:nowrap}
+.btn:active{transform:scale(.985)}
+.b1{background:var(--blue);color:#fff}.b1:hover{background:#0077ed}
+.b2{border:1px solid var(--line);color:var(--tx)}.b2:hover{background:#ffffff0d}
+.b3{color:var(--mu);font-size:13px}.b3:hover{color:#fff}
+.bad{color:var(--red);border:1px solid #ff453a33;background:#ff453a14}
+main{max-width:880px;margin:0 auto;padding:34px 20px 90px}
+h1{font-size:30px;letter-spacing:-.01em;margin-bottom:6px}
+.sub{color:var(--mu);font-size:14.5px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.center{max-width:400px;margin:9vh auto 0}
+.center h1{font-size:26px;text-align:center}
+.center .sub{text-align:center;margin-bottom:22px}
+.field{margin-bottom:14px}
+label{display:block;font-size:12.5px;color:var(--mu);margin-bottom:6px}
+.err{color:var(--red);font-size:13px;margin-top:12px;min-height:18px}
+.tabs{display:flex;gap:6px;margin:24px 0 18px;flex-wrap:wrap}
+.tab{padding:8px 15px;border-radius:99px;font-size:13.5px;font-weight:600;color:var(--mu);border:1px solid transparent}
+.tab:hover{color:#fff}
+.tab.on{background:#fff;color:#000}
+.panel{display:none}.panel.on{display:block}
+.row{display:flex;gap:10px;align-items:flex-start}
+.work{display:grid;grid-template-columns:150px 1fr;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.thumb{width:150px;aspect-ratio:4/3;border-radius:11px;background:var(--card2);overflow:hidden;display:grid;place-items:center;position:relative;border:1px dashed #ffffff1f}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb .hint{font-size:11.5px;color:var(--mu);text-align:center;padding:8px;line-height:1.5}
+.thumb input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.work .body{display:grid;gap:9px}
+.work .top-row{display:flex;gap:9px;align-items:center}
+.work .top-row input{flex:1}
+.del{color:var(--mu);font-size:13px;padding:6px 8px;border-radius:9px}
+.del:hover{color:var(--red);background:#ff453a14}
+.addrow{display:flex;gap:10px;margin-top:10px}
+.pair{display:grid;grid-template-columns:1fr 1.6fr auto;gap:9px;margin-bottom:9px;align-items:center}
+.toast{position:fixed;inset-inline:0;bottom:22px;display:flex;justify-content:center;pointer-events:none;opacity:0;transition:opacity .25s,transform .25s;transform:translateY(8px)}
+.toast.show{opacity:1;transform:none}
+.toast span{background:#fff;color:#000;font-weight:600;font-size:13.5px;padding:10px 18px;border-radius:99px;box-shadow:0 10px 30px #0009}
+.hintline{font-size:12.5px;color:var(--mu);margin-top:8px}
+.bar{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.count{font-size:12.5px;color:var(--mu)}
+@media(max-width:640px){.work{grid-template-columns:1fr}.thumb{width:100%;aspect-ratio:16/10}.pair{grid-template-columns:1fr;gap:6px}.top{height:auto;padding:9px 12px;gap:8px;flex-wrap:wrap}.top .tag{display:none}.btn{padding:7px 12px;font-size:13px}.brand span{font-size:11px}main{padding:22px 14px 80px}h1{font-size:24px}}
+</style>
+</head>
+<body>
+<div class="top">
+  <a class="brand" href="/"><img src="logo.jpg" alt=""><span>CONTROLEXA</span></a>
+  <span class="tag">لوحة التحكم</span>
+  <span class="spacer"></span>
+  <a class="btn b3" href="/" target="_blank" rel="noopener">معاينة الموقع</a>
+  <button class="btn b2" id="logoutBtn" hidden>خروج</button>
+</div>
+
+<main>
+  <section id="boot" class="center"><p class="sub">بنحمّل…</p></section>
+
+  <section id="setup" class="center" hidden>
+    <div class="card">
+      <h1>إعداد الحساب</h1>
+      <p class="sub">مرة واحدة بس. الإيميل والباسورد اللي هتدخل بيهم بعد كده.</p>
+      <div class="field"><label>الإيميل</label><input id="suEmail" type="email" autocomplete="username" dir="ltr" placeholder="name@example.com"></div>
+      <div class="field"><label>الباسورد (٦ حروف/أرقام على الأقل)</label><input id="suPass" type="password" autocomplete="new-password" dir="ltr"></div>
+      <div class="field"><label>تأكيد الباسورد</label><input id="suPass2" type="password" autocomplete="new-password" dir="ltr"></div>
+      <button class="btn b1" id="suBtn" style="width:100%;justify-content:center">إنشاء الحساب</button>
+      <p class="err" id="suErr"></p>
+    </div>
+  </section>
+
+  <section id="login" class="center" hidden>
+    <div class="card">
+      <h1>تسجيل الدخول</h1>
+      <p class="sub">لوحة تحكم كنترولكسا.</p>
+      <div class="field"><label>الإيميل</label><input id="lgEmail" type="email" autocomplete="username" dir="ltr"></div>
+      <div class="field"><label>الباسورد</label><input id="lgPass" type="password" autocomplete="current-password" dir="ltr"></div>
+      <button class="btn b1" id="lgBtn" style="width:100%;justify-content:center">دخول</button>
+      <p class="err" id="lgErr"></p>
+    </div>
+  </section>
+
+  <section id="app" hidden>
+    <h1>إدارة الموقع</h1>
+    <p class="sub" id="whoami"></p>
+    <div class="tabs">
+      <button class="tab on" data-tab="works">أعمالنا</button>
+      <button class="tab" data-tab="phones">الأرقام</button>
+      <button class="tab" data-tab="links">اللينكات</button>
+      <button class="tab" data-tab="account">الحساب</button>
+    </div>
+
+    <div class="panel on" id="p-works">
+      <div class="bar">
+        <button class="btn b1" id="addWork">+ إضافة عمل</button>
+        <span class="count" id="workCount"></span>
+        <span class="spacer"></span>
+        <button class="btn b2" id="saveWorks">حفظ</button>
+      </div>
+      <div id="worksList"></div>
+      <p class="hintline">ارفع صورة، اكتب عنوان ووصف قصير، وبعدين اضغط حفظ. الصور بتتصغّر تلقائي قبل الرفع.</p>
+    </div>
+
+    <div class="panel" id="p-phones">
+      <div class="bar"><button class="btn b1" id="addPhone">+ إضافة رقم</button><span class="spacer"></span><button class="btn b2" id="savePhones">حفظ</button></div>
+      <div id="phonesList"></div>
+      <p class="hintline">أول رقم هو اللي بيظهر في الأزرار الرئيسية (واتساب / اتصل).</p>
+    </div>
+
+    <div class="panel" id="p-links">
+      <div class="bar"><button class="btn b1" id="addLink">+ إضافة لينك</button><span class="spacer"></span><button class="btn b2" id="saveLinks">حفظ</button></div>
+      <div id="linksList"></div>
+      <p class="hintline">لو الاسم فيه facebook أو youtube أو tiktok، اللينك بيتحدّث في نفس مكانه في الموقع.</p>
+    </div>
+
+    <div class="panel" id="p-account">
+      <div class="card" style="max-width:460px">
+        <label>الباسورد الحالي</label>
+        <div class="field"><input id="pwCur" type="password" dir="ltr" autocomplete="current-password"></div>
+        <label>الباسورد الجديد</label>
+        <div class="field"><input id="pwNew" type="password" dir="ltr" autocomplete="new-password"></div>
+        <button class="btn b1" id="pwBtn">تغيير الباسورد</button>
+        <p class="err" id="pwErr"></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast"><span></span></div>
+
+<script>
+(function(){
+  var state={phones:[],links:[],works:[]};
+  var $=function(id){return document.getElementById(id)};
+  function show(id){['boot','setup','login','app'].forEach(function(x){$(x).hidden=(x!==id)})}
+  function toast(msg){var t=$('toast');t.querySelector('span').textContent=msg;t.classList.add('show');setTimeout(function(){t.classList.remove('show')},1900)}
+  function api(path,opts){opts=opts||{};opts.headers=opts.headers||{};opts.credentials='same-origin';return fetch(path,opts).then(function(r){return r.json().catch(function(){return {}}).then(function(j){j.__status=r.status;return j})})}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]})}
+
+  function boot(){
+    api('/api/session').then(function(s){
+      if(s.setup){show('setup');return}
+      if(s.authed){$('whoami').textContent='مسجل دخول بـ '+s.email;$('logoutBtn').hidden=false;show('app');load();return}
+      show('login');
+    }).catch(function(){show('login')});
+  }
+
+  function load(){api('/api/data').then(function(d){state={phones:d.phones||[],links:d.links||[],works:d.works||[]};renderAll()})}
+
+  function renderAll(){renderWorks();renderPhones();renderLinks()}
+
+  function renderWorks(){
+    var box=$('worksList');
+    $('workCount').textContent=state.works.length?state.works.length+' عمل':'مفيش أعمال لسه';
+    box.innerHTML=state.works.map(function(w,i){
+      return '<div class="work" data-i="'+i+'">'+
+        '<div class="thumb">'+(w.img?'<img src="'+esc(w.img)+'" alt="">':'<div class="hint">اضغط لاختيار صورة</div>')+
+        '<input type="file" accept="image/*" data-upload="'+i+'"></div>'+
+        '<div class="body">'+
+          '<div class="top-row"><input placeholder="عنوان العمل" value="'+esc(w.title)+'" data-f="title" data-i="'+i+'"><button class="del" data-del="'+i+'">حذف</button></div>'+
+          '<textarea placeholder="وصف قصير (نوع الشغل، المكان)" data-f="desc" data-i="'+i+'">'+esc(w.desc)+'</textarea>'+
+        '</div></div>';
+    }).join('');
+  }
+
+  function renderPhones(){
+    $('phonesList').innerHTML=state.phones.map(function(p,i){
+      return '<div class="pair" data-i="'+i+'"><input placeholder="الاسم (مثال: الخط الرئيسي)" value="'+esc(p.label)+'" data-p="label" data-i="'+i+'"><input placeholder="الرقم" value="'+esc(p.value)+'" dir="ltr" data-p="value" data-i="'+i+'"><button class="del" data-delp="'+i+'">حذف</button></div>';
+    }).join('')||'<p class="hintline">مفيش أرقام.</p>';
+  }
+
+  function renderLinks(){
+    $('linksList').innerHTML=state.links.map(function(l,i){
+      return '<div class="pair" data-i="'+i+'"><input placeholder="الاسم (Facebook / YouTube / …)" value="'+esc(l.label)+'" data-l="label" data-i="'+i+'"><input placeholder="https://…" value="'+esc(l.url)+'" dir="ltr" data-l="url" data-i="'+i+'"><button class="del" data-dell="'+i+'">حذف</button></div>';
+    }).join('')||'<p class="hintline">مفيش لينكات.</p>';
+  }
+
+  document.addEventListener('input',function(e){
+    var t=e.target;
+    if(t.dataset.f){state.works[+t.dataset.i][t.dataset.f]=t.value}
+    if(t.dataset.p){state.phones[+t.dataset.i][t.dataset.p]=t.value}
+    if(t.dataset.l){state.links[+t.dataset.i][t.dataset.l]=t.value}
+  });
+
+  document.addEventListener('click',function(e){
+    var t=e.target;
+    if(t.dataset.del!==undefined){state.works.splice(+t.dataset.del,1);renderWorks()}
+    if(t.dataset.delp!==undefined){state.phones.splice(+t.dataset.delp,1);renderPhones()}
+    if(t.dataset.dell!==undefined){state.links.splice(+t.dataset.dell,1);renderLinks()}
+  });
+
+  document.addEventListener('change',function(e){
+    var t=e.target;
+    if(t.dataset.upload===undefined)return;
+    var i=+t.dataset.upload,file=t.files&&t.files[0];
+    if(!file)return;
+    resize(file).then(function(blob){
+      return fetch('/api/upload',{method:'POST',credentials:'same-origin',headers:{'content-type':'image/jpeg'},body:blob});
+    }).then(function(r){return r.json()}).then(function(j){
+      if(j.url){state.works[i].img=j.url;renderWorks();toast('الصورة اترفعت — اضغط حفظ')}
+      else toast('الرفع فشل');
+    }).catch(function(){toast('الرفع فشل')});
+  });
+
+  function resize(file){
+    return new Promise(function(res){
+      var img=new Image(),url=URL.createObjectURL(file);
+      img.onload=function(){
+        var max=1600,w=img.width,h=img.height;
+        if(w>h&&w>max){h=Math.round(h*max/w);w=max}else if(h>=w&&h>max){w=Math.round(w*max/h);h=max}
+        var c=document.createElement('canvas');c.width=w;c.height=h;
+        c.getContext('2d').drawImage(img,0,0,w,h);
+        c.toBlob(function(b){URL.revokeObjectURL(url);res(b)},'image/jpeg',0.85);
+      };
+      img.onerror=function(){URL.revokeObjectURL(url);res(file)};
+      img.src=url;
+    });
+  }
+
+  function save(){
+    return api('/api/save',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({phones:state.phones,links:state.links,works:state.works})})
+      .then(function(j){toast(j.ok?'اتحفظ':'فشل الحفظ');if(j.ok&&j.data){state={phones:j.data.phones,links:j.data.links,works:j.data.works};renderAll()}})
+      .catch(function(){toast('فشل الحفظ')});
+  }
+
+  $('addWork').onclick=function(){state.works.unshift({id:'w_'+Date.now(),title:'',desc:'',img:''});renderWorks()};
+  $('addPhone').onclick=function(){state.phones.push({label:'',value:''});renderPhones()};
+  $('addLink').onclick=function(){state.links.push({label:'',url:''});renderLinks()};
+  $('saveWorks').onclick=save;$('savePhones').onclick=save;$('saveLinks').onclick=save;
+
+  document.querySelectorAll('.tab').forEach(function(b){
+    b.onclick=function(){
+      document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('on')});
+      document.querySelectorAll('.panel').forEach(function(x){x.classList.remove('on')});
+      b.classList.add('on');$('p-'+b.dataset.tab).classList.add('on');
+    };
+  });
+
+  $('suBtn').onclick=function(){
+    var email=$('suEmail').value.trim(),p1=$('suPass').value,p2=$('suPass2').value;
+    if(p1!==p2){$('suErr').textContent='الباسورد مش متطابق';return}
+    api('/api/setup',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:email,password:p1})})
+      .then(function(j){if(j.ok){$('whoami').textContent='مسجل دخول بـ '+email;$('logoutBtn').hidden=false;show('app');load()}else{$('suErr').textContent=j.error==='short_password'?'الباسورد قصير':'فيه مشكلة في البيانات'}})
+      .catch(function(){$('suErr').textContent='حصل خطأ، جرب تاني'});
+  };
+
+  $('lgBtn').onclick=function(){
+    $('lgErr').textContent='';
+    api('/api/login',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:$('lgEmail').value.trim(),password:$('lgPass').value})})
+      .then(function(j){if(j.ok){location.reload()}else{$('lgErr').textContent=j.error==='too_many'?'محاولات كتير، استنى شوية':'إيميل أو باسورد غلط'}})
+      .catch(function(){$('lgErr').textContent='حصل خطأ، جرب تاني'});
+  };
+
+  $('logoutBtn').onclick=function(){api('/api/logout',{method:'POST'}).then(function(){location.reload()})};
+
+  $('pwBtn').onclick=function(){
+    $('pwErr').textContent='';
+    api('/api/password',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({current:$('pwCur').value,next:$('pwNew').value})})
+      .then(function(j){if(j.ok){toast('الباسورد اتغير');$('pwCur').value='';$('pwNew').value=''}else{$('pwErr').textContent=j.error==='short_password'?'الجديد قصير':'الباسورد الحالي غلط'}});
+  };
+
+  boot();
+})();
+</script>
+</body>
+</html>

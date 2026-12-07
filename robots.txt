@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
-Sitemap: https://bassam2001a.github.io/controlexa/sitemap.xml
+Disallow: /admin
+Sitemap: https://controlexa1.pages.dev/sitemap.xml
