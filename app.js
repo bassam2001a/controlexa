@@ -166,4 +166,36 @@
     if(!d) return;
     applyPhones(d.phones); applyLinks(d.links); applyWorks(d.works); applyReviews(d.reviews);
   }).catch(function(){});
+
+  /* ---------------- nav scroll-spy (home sections) ---------------- */
+  var navLinks = [].slice.call(document.querySelectorAll('.links a'));
+  var spySecs = [].slice.call(document.querySelectorAll('section[data-nav]'));
+  function setActive(href){
+    navLinks.forEach(function(a){
+      a.classList.toggle('on', a.getAttribute('href') === href);
+    });
+  }
+  if(spySecs.length && navLinks.length){
+    var spyTick = false;
+    function spy(){
+      if(spyTick) return;
+      spyTick = true;
+      requestAnimationFrame(function(){
+        var y = (window.pageYOffset || document.documentElement.scrollTop || 0);
+        var line = y + (nav ? nav.offsetHeight : 64) + Math.round(window.innerHeight * 0.30);
+        var cur = spySecs[0].getAttribute('data-nav');
+        for(var i=0;i<spySecs.length;i++){
+          var el = spySecs[i];
+          if(el.hidden || !el.offsetParent) continue;
+          if(el.offsetTop <= line) cur = el.getAttribute('data-nav');
+        }
+        setActive(cur);
+        spyTick = false;
+      });
+    }
+    window.addEventListener('scroll', spy, {passive:true});
+    window.addEventListener('resize', spy);
+    spy();
+  }
+
 })();
