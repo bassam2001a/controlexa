@@ -83,11 +83,28 @@ const strList = (v, fields, limit) =>
       })
     : [];
 
+const clampStars = (v) => {
+  const n = parseInt(v, 10);
+  return !n || n < 1 ? 5 : n > 5 ? 5 : n;
+};
+
 function sanitize(body) {
   return {
     phones: strList(body.phones, { label: 60, value: 40 }, 8).filter((p) => p.value),
     links: strList(body.links, { label: 60, url: 400 }, 20).filter((l) => /^https?:\/\//.test(l.url)),
     works: strList(body.works, { id: 60, title: 120, desc: 600, img: 300, date: 40 }, 60).filter((w) => w.img || w.title),
+    reviews: Array.isArray(body.reviews)
+      ? body.reviews
+          .slice(0, 24)
+          .map((r) => ({
+            id: clean(r && r.id, 60) || 'r_' + Math.random().toString(36).slice(2, 10),
+            name: clean(r && r.name, 80),
+            role: clean(r && r.role, 80),
+            text: clean(r && r.text, 600),
+            stars: clampStars(r && r.stars),
+          }))
+          .filter((r) => r.name && r.text)
+      : [],
     updated: new Date().toISOString(),
   };
 }
@@ -97,8 +114,13 @@ async function handleApi(request, env, url) {
   const method = request.method;
 
   if (path === '/api/data' && method === 'GET') {
-    const d = (await env.CX.get('data', 'json')) || { phones: [], links: [], works: [] };
-    return json({ phones: d.phones || [], links: d.links || [], works: d.works || [] });
+    const d = (await env.CX.get('data', 'json')) || { phones: [], links: [], works: [], reviews: [] };
+    return json({
+      phones: d.phones || [],
+      links: d.links || [],
+      works: d.works || [],
+      reviews: d.reviews || [],
+    });
   }
 
   if (path === '/api/session' && method === 'GET') {

@@ -4,72 +4,84 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>لوحة التحكم | Controlexa</title>
+<meta name="theme-color" content="#0E1319">
 <meta name="robots" content="noindex,nofollow">
-<link rel="icon" href="favicon.png">
+<link rel="icon" type="image/png" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#000;--card:#111113;--card2:#17171a;--line:rgba(255,255,255,.1);--tx:#f5f5f7;--mu:#a1a1a6;--blue:#0a84ff;--blue-l:#2997ff;--red:#ff453a}
+:root{--navy:#0E1319;--graphite:#1A222A;--copper:#C8874E;--silver:#B9C0C8;--steel:#6E7A86;--white:#FFFFFF;
+--bg:var(--navy);--card:var(--graphite);--card2:#232C35;--line:rgba(185,192,200,.16);--line2:rgba(185,192,200,.30);--tx:var(--white);--mu:var(--silver);--red:#FF7A6B;
+--font-ar:'IBM Plex Sans Arabic',-apple-system,system-ui,sans-serif;--font-en:'Poppins',var(--font-ar)}
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
-body{font-family:'IBM Plex Sans Arabic',-apple-system,system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.6;-webkit-font-smoothing:antialiased;min-height:100vh}
+body{font-family:var(--font-ar);background:var(--bg);color:var(--tx);line-height:1.6;-webkit-font-smoothing:antialiased;min-height:100vh}
 a{color:inherit;text-decoration:none}
 button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
-input,textarea{font-family:inherit;font-size:15px;color:var(--tx);background:#0c0c0e;border:1px solid var(--line);border-radius:11px;padding:11px 13px;width:100%;outline:none;transition:border-color .15s}
-input:focus,textarea:focus{border-color:#3a3a3f}
+:focus-visible{outline:2px solid var(--copper);outline-offset:2px}
+input,textarea{font-family:inherit;font-size:15px;color:var(--tx);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 13px;width:100%;outline:none;transition:border-color .15s}
+input:focus,textarea:focus{border-color:var(--copper)}
 textarea{resize:vertical;min-height:84px;line-height:1.6}
-.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;padding:0 20px;height:56px;background:rgba(0,0,0,.9);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:12.5px;letter-spacing:.16em}
-.brand img{width:24px;height:24px;border-radius:50%}
-.tag{font-size:12px;color:var(--mu);border:1px solid var(--line);padding:3px 10px;border-radius:99px}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;padding:0 20px;height:60px;background:rgba(14,19,25,.94);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;white-space:nowrap}
+.brand img{height:24px;width:auto}
+.tag{font-size:12px;color:var(--silver);border:1px solid var(--line2);padding:3px 10px;border-radius:6px}
 .spacer{margin-inline-start:auto}
-.btn{display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border-radius:11px;font-size:14px;font-weight:600;transition:.15s;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border-radius:9px;font-size:14px;font-weight:600;transition:.15s;white-space:nowrap}
 .btn:active{transform:scale(.985)}
-.b1{background:var(--blue);color:#fff}.b1:hover{background:#0077ed}
-.b2{border:1px solid var(--line);color:var(--tx)}.b2:hover{background:#ffffff0d}
-.b3{color:var(--mu);font-size:13px}.b3:hover{color:#fff}
-.bad{color:var(--red);border:1px solid #ff453a33;background:#ff453a14}
+.b1{background:var(--copper);color:var(--navy)}.b1:hover{background:#D4975F}
+.b2{border:1px solid var(--line2);color:var(--white)}.b2:hover{background:rgba(185,192,200,.10)}
+.b3{color:var(--silver);font-size:13px}.b3:hover{color:var(--white)}
+.bad{color:var(--red);border:1px solid rgba(255,122,107,.35);background:rgba(255,122,107,.10)}
 main{max-width:880px;margin:0 auto;padding:34px 20px 90px}
-h1{font-size:30px;letter-spacing:-.01em;margin-bottom:6px}
-.sub{color:var(--mu);font-size:14.5px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+h1{font-size:30px;letter-spacing:-.01em;margin-bottom:6px;font-weight:600}
+.sub{color:var(--silver);font-size:14.5px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
 .center{max-width:400px;margin:9vh auto 0}
 .center h1{font-size:26px;text-align:center}
 .center .sub{text-align:center;margin-bottom:22px}
 .field{margin-bottom:14px}
-label{display:block;font-size:12.5px;color:var(--mu);margin-bottom:6px}
+label{display:block;font-size:12.5px;color:var(--silver);margin-bottom:6px}
 .err{color:var(--red);font-size:13px;margin-top:12px;min-height:18px}
 .tabs{display:flex;gap:6px;margin:24px 0 18px;flex-wrap:wrap}
-.tab{padding:8px 15px;border-radius:99px;font-size:13.5px;font-weight:600;color:var(--mu);border:1px solid transparent}
-.tab:hover{color:#fff}
-.tab.on{background:#fff;color:#000}
+.tab{padding:8px 15px;border-radius:8px;font-size:13.5px;font-weight:600;color:var(--silver);border:1px solid transparent}
+.tab:hover{color:var(--white)}
+.tab.on{background:var(--copper);color:var(--navy)}
 .panel{display:none}.panel.on{display:block}
 .row{display:flex;gap:10px;align-items:flex-start}
-.work{display:grid;grid-template-columns:150px 1fr;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
-.thumb{width:150px;aspect-ratio:4/3;border-radius:11px;background:var(--card2);overflow:hidden;display:grid;place-items:center;position:relative;border:1px dashed #ffffff1f}
+.work{display:grid;grid-template-columns:150px 1fr;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.thumb{width:150px;aspect-ratio:4/3;border-radius:10px;background:var(--card2);overflow:hidden;display:grid;place-items:center;position:relative;border:1px dashed var(--line2)}
 .thumb img{width:100%;height:100%;object-fit:cover}
-.thumb .hint{font-size:11.5px;color:var(--mu);text-align:center;padding:8px;line-height:1.5}
+.thumb .hint{font-size:11.5px;color:var(--silver);text-align:center;padding:8px;line-height:1.5}
 .thumb input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
 .work .body{display:grid;gap:9px}
 .work .top-row{display:flex;gap:9px;align-items:center}
 .work .top-row input{flex:1}
-.del{color:var(--mu);font-size:13px;padding:6px 8px;border-radius:9px}
-.del:hover{color:var(--red);background:#ff453a14}
+.del{color:var(--silver);font-size:13px;padding:6px 8px;border-radius:8px}
+.del:hover{color:var(--red);background:rgba(255,122,107,.10)}
 .addrow{display:flex;gap:10px;margin-top:10px}
 .pair{display:grid;grid-template-columns:1fr 1.6fr auto;gap:9px;margin-bottom:9px;align-items:center}
 .toast{position:fixed;inset-inline:0;bottom:22px;display:flex;justify-content:center;pointer-events:none;opacity:0;transition:opacity .25s,transform .25s;transform:translateY(8px)}
 .toast.show{opacity:1;transform:none}
-.toast span{background:#fff;color:#000;font-weight:600;font-size:13.5px;padding:10px 18px;border-radius:99px;box-shadow:0 10px 30px #0009}
-.hintline{font-size:12.5px;color:var(--mu);margin-top:8px}
-.bar{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
-.count{font-size:12.5px;color:var(--mu)}
-@media(max-width:640px){.work{grid-template-columns:1fr}.thumb{width:100%;aspect-ratio:16/10}.pair{grid-template-columns:1fr;gap:6px}.top{height:auto;padding:9px 12px;gap:8px;flex-wrap:wrap}.top .tag{display:none}.btn{padding:7px 12px;font-size:13px}.brand span{font-size:11px}main{padding:22px 14px 80px}h1{font-size:24px}}
+.toast span{background:var(--copper);color:var(--navy);font-weight:700;font-size:13.5px;padding:10px 18px;border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.hintline{font-size:12.5px;color:var(--silver);margin-top:8px}
+.bar{display:flex;align-items:center;gap:10px;margin-bottom:18px;flex-wrap:wrap}
+.count{font-size:12.5px;color:var(--silver);margin-inline-start:4px}
+.empty-box{border:1px dashed var(--line2);border-radius:14px;padding:44px 22px;text-align:center}
+.empty-box h3{font-size:17px;font-weight:600;margin-bottom:6px}
+.empty-box p{font-size:13.5px;color:var(--silver)}
+.rv-item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px;display:grid;gap:9px}
+.pair3{display:grid;grid-template-columns:1fr 1fr 96px auto;gap:9px;align-items:center}
+select{font-family:inherit;font-size:15px;color:var(--tx);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 10px;width:100%;outline:none}
+select:focus{border-color:var(--copper)}
+@media(max-width:640px){.pair3{grid-template-columns:1fr 1fr;gap:8px}.pair3 .del{justify-self:start}}
+@media(max-width:640px){.work{grid-template-columns:1fr}.thumb{width:100%;aspect-ratio:16/10}.pair{grid-template-columns:1fr;gap:6px}.top{height:auto;padding:9px 12px;gap:8px;flex-wrap:wrap}.top .tag{display:none}.btn{padding:7px 12px;font-size:13px}main{padding:22px 14px 80px}h1{font-size:24px}}
 </style>
 </head>
 <body>
 <div class="top">
-  <a class="brand" href="/"><img src="logo.jpg" alt=""><span>CONTROLEXA</span></a>
+  <a class="brand" href="/" aria-label="كنترولكسا — الصفحة الرئيسية"><img src="/assets/logo-h-white.png" alt="Controlexa | كنترولكسا" width="1528" height="228"></a>
   <span class="tag">لوحة التحكم</span>
   <span class="spacer"></span>
   <a class="btn b3" href="/" target="_blank" rel="noopener">معاينة الموقع</a>
@@ -107,6 +119,7 @@ label{display:block;font-size:12.5px;color:var(--mu);margin-bottom:6px}
     <p class="sub" id="whoami"></p>
     <div class="tabs">
       <button class="tab on" data-tab="works">أعمالنا</button>
+      <button class="tab" data-tab="reviews">الآراء</button>
       <button class="tab" data-tab="phones">الأرقام</button>
       <button class="tab" data-tab="links">اللينكات</button>
       <button class="tab" data-tab="account">الحساب</button>
@@ -115,22 +128,31 @@ label{display:block;font-size:12.5px;color:var(--mu);margin-bottom:6px}
     <div class="panel on" id="p-works">
       <div class="bar">
         <button class="btn b1" id="addWork">+ إضافة عمل</button>
-        <span class="count" id="workCount"></span>
-        <span class="spacer"></span>
         <button class="btn b2" id="saveWorks">حفظ</button>
+        <span class="count" id="workCount"></span>
       </div>
       <div id="worksList"></div>
       <p class="hintline">ارفع صورة، اكتب عنوان ووصف قصير، وبعدين اضغط حفظ. الصور بتتصغّر تلقائي قبل الرفع.</p>
     </div>
 
+    <div class="panel" id="p-reviews">
+      <div class="bar">
+        <button class="btn b1" id="addReview">+ إضافة رأي</button>
+        <button class="btn b2" id="saveReviews">حفظ</button>
+        <span class="count" id="reviewCount"></span>
+      </div>
+      <div id="reviewsList"></div>
+      <p class="hintline">الاسم، النشاط، النص، وعدد النجوم من ١ لـ٥. مفيش رأي بيتكتب من عندنا — اللي تكتبه هو اللي يظهر.</p>
+    </div>
+
     <div class="panel" id="p-phones">
-      <div class="bar"><button class="btn b1" id="addPhone">+ إضافة رقم</button><span class="spacer"></span><button class="btn b2" id="savePhones">حفظ</button></div>
+      <div class="bar"><button class="btn b1" id="addPhone">+ إضافة رقم</button><button class="btn b2" id="savePhones">حفظ</button><span class="count" id="phoneCount"></span></div>
       <div id="phonesList"></div>
       <p class="hintline">أول رقم هو اللي بيظهر في الأزرار الرئيسية (واتساب / اتصل).</p>
     </div>
 
     <div class="panel" id="p-links">
-      <div class="bar"><button class="btn b1" id="addLink">+ إضافة لينك</button><span class="spacer"></span><button class="btn b2" id="saveLinks">حفظ</button></div>
+      <div class="bar"><button class="btn b1" id="addLink">+ إضافة لينك</button><button class="btn b2" id="saveLinks">حفظ</button><span class="count" id="linkCount"></span></div>
       <div id="linksList"></div>
       <p class="hintline">لو الاسم فيه facebook أو youtube أو tiktok، اللينك بيتحدّث في نفس مكانه في الموقع.</p>
     </div>
@@ -152,7 +174,7 @@ label{display:block;font-size:12.5px;color:var(--mu);margin-bottom:6px}
 
 <script>
 (function(){
-  var state={phones:[],links:[],works:[]};
+  var state={phones:[],links:[],works:[],reviews:[]};
   var $=function(id){return document.getElementById(id)};
   function show(id){['boot','setup','login','app'].forEach(function(x){$(x).hidden=(x!==id)})}
   function toast(msg){var t=$('toast');t.querySelector('span').textContent=msg;t.classList.add('show');setTimeout(function(){t.classList.remove('show')},1900)}
@@ -167,13 +189,17 @@ label{display:block;font-size:12.5px;color:var(--mu);margin-bottom:6px}
     }).catch(function(){show('login')});
   }
 
-  function load(){api('/api/data').then(function(d){state={phones:d.phones||[],links:d.links||[],works:d.works||[]};renderAll()})}
+  function load(){api('/api/data').then(function(d){state={phones:d.phones||[],links:d.links||[],works:d.works||[],reviews:d.reviews||[]};renderAll()})}
 
-  function renderAll(){renderWorks();renderPhones();renderLinks()}
+  function renderAll(){renderWorks();renderReviews();renderPhones();renderLinks()}
 
   function renderWorks(){
     var box=$('worksList');
-    $('workCount').textContent=state.works.length?state.works.length+' عمل':'مفيش أعمال لسه';
+    $('workCount').textContent=state.works.length?state.works.length+' عمل':'';
+    if(!state.works.length){
+      box.innerHTML='<div class="empty-box"><h3>مفيش أعمال مرفوعة لسه</h3><p>اضغط «+ إضافة عمل»، ارفع صورة، اكتب عنوان ووصف قصير، وبعدين اضغط «حفظ».</p></div>';
+      return;
+    }
     box.innerHTML=state.works.map(function(w,i){
       return '<div class="work" data-i="'+i+'">'+
         '<div class="thumb">'+(w.img?'<img src="'+esc(w.img)+'" alt="">':'<div class="hint">اضغط لاختيار صورة</div>')+
@@ -186,12 +212,14 @@ label{display:block;font-size:12.5px;color:var(--mu);margin-bottom:6px}
   }
 
   function renderPhones(){
+    var pc=$('phoneCount'); if(pc) pc.textContent=state.phones.length?state.phones.length:'';
     $('phonesList').innerHTML=state.phones.map(function(p,i){
       return '<div class="pair" data-i="'+i+'"><input placeholder="الاسم (مثال: الخط الرئيسي)" value="'+esc(p.label)+'" data-p="label" data-i="'+i+'"><input placeholder="الرقم" value="'+esc(p.value)+'" dir="ltr" data-p="value" data-i="'+i+'"><button class="del" data-delp="'+i+'">حذف</button></div>';
     }).join('')||'<p class="hintline">مفيش أرقام.</p>';
   }
 
   function renderLinks(){
+    var lc=$('linkCount'); if(lc) lc.textContent=state.links.length?state.links.length:'';
     $('linksList').innerHTML=state.links.map(function(l,i){
       return '<div class="pair" data-i="'+i+'"><input placeholder="الاسم (Facebook / YouTube / …)" value="'+esc(l.label)+'" data-l="label" data-i="'+i+'"><input placeholder="https://…" value="'+esc(l.url)+'" dir="ltr" data-l="url" data-i="'+i+'"><button class="del" data-dell="'+i+'">حذف</button></div>';
     }).join('')||'<p class="hintline">مفيش لينكات.</p>';
@@ -202,6 +230,7 @@ label{display:block;font-size:12.5px;color:var(--mu);margin-bottom:6px}
     if(t.dataset.f){state.works[+t.dataset.i][t.dataset.f]=t.value}
     if(t.dataset.p){state.phones[+t.dataset.i][t.dataset.p]=t.value}
     if(t.dataset.l){state.links[+t.dataset.i][t.dataset.l]=t.value}
+    if(t.dataset.r){state.reviews[+t.dataset.i][t.dataset.r]=t.dataset.r==='stars'?+t.value:t.value}
   });
 
   document.addEventListener('click',function(e){
@@ -209,6 +238,7 @@ label{display:block;font-size:12.5px;color:var(--mu);margin-bottom:6px}
     if(t.dataset.del!==undefined){state.works.splice(+t.dataset.del,1);renderWorks()}
     if(t.dataset.delp!==undefined){state.phones.splice(+t.dataset.delp,1);renderPhones()}
     if(t.dataset.dell!==undefined){state.links.splice(+t.dataset.dell,1);renderLinks()}
+    if(t.dataset.delr!==undefined){state.reviews.splice(+t.dataset.delr,1);renderReviews()}
   });
 
   document.addEventListener('change',function(e){
@@ -239,16 +269,39 @@ label{display:block;font-size:12.5px;color:var(--mu);margin-bottom:6px}
     });
   }
 
+  function renderReviews(){
+    var box=$('reviewsList'), cnt=$('reviewCount');
+    if(cnt) cnt.textContent=state.reviews.length?state.reviews.length:'';
+    if(!state.reviews.length){
+      box.innerHTML='<div class="empty-box"><h3>مفيش آراء مضافة</h3><p>اضغط «+ إضافة رأي»، اكتب الاسم والنشاط ونص الرأي، اختار النجوم، وبعدين «حفظ». مفيش رأي بيتكتب من عندنا.</p></div>';
+      return;
+    }
+    box.innerHTML=state.reviews.map(function(r,i){
+      var opts='';
+      for(var k=1;k<=5;k++){opts+='<option value="'+k+'"'+(Number(r.stars||5)===k?' selected':'')+'>'+k+' ★</option>';}
+      return '<div class="rv-item" data-i="'+i+'">'+
+        '<div class="pair3">'+
+          '<input placeholder="الاسم" value="'+esc(r.name)+'" data-r="name" data-i="'+i+'">'+
+          '<input placeholder="النشاط (مثال: مصنع أغذية)" value="'+esc(r.role)+'" data-r="role" data-i="'+i+'">'+
+          '<select data-r="stars" data-i="'+i+'">'+opts+'</select>'+
+          '<button class="del" data-delr="'+i+'">حذف</button>'+
+        '</div>'+
+        '<textarea placeholder="نص الرأي" data-r="text" data-i="'+i+'">'+esc(r.text)+'</textarea>'+
+      '</div>';
+    }).join('');
+  }
+
   function save(){
-    return api('/api/save',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({phones:state.phones,links:state.links,works:state.works})})
-      .then(function(j){toast(j.ok?'اتحفظ':'فشل الحفظ');if(j.ok&&j.data){state={phones:j.data.phones,links:j.data.links,works:j.data.works};renderAll()}})
+    return api('/api/save',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({phones:state.phones,links:state.links,works:state.works,reviews:state.reviews})})
+      .then(function(j){toast(j.ok?'اتحفظ':'فشل الحفظ');if(j.ok&&j.data){state={phones:j.data.phones,links:j.data.links,works:j.data.works,reviews:j.data.reviews||[]};renderAll()}})
       .catch(function(){toast('فشل الحفظ')});
   }
 
   $('addWork').onclick=function(){state.works.unshift({id:'w_'+Date.now(),title:'',desc:'',img:''});renderWorks()};
   $('addPhone').onclick=function(){state.phones.push({label:'',value:''});renderPhones()};
   $('addLink').onclick=function(){state.links.push({label:'',url:''});renderLinks()};
-  $('saveWorks').onclick=save;$('savePhones').onclick=save;$('saveLinks').onclick=save;
+  $('addReview').onclick=function(){state.reviews.unshift({id:'r_'+Date.now(),name:'',role:'',text:'',stars:5});renderReviews()};
+  $('saveWorks').onclick=save;$('savePhones').onclick=save;$('saveLinks').onclick=save;$('saveReviews').onclick=save;
 
   document.querySelectorAll('.tab').forEach(function(b){
     b.onclick=function(){
